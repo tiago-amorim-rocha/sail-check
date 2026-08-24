@@ -1,0 +1,62 @@
+{
+  "name": "sailcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "dev:e2e": "node scripts/start-e2e-server.mjs",
+    "build": "vite build && node scripts/finalize-pwa.mjs && node scripts/remove-public-sourcemaps.mjs && node scripts/scrub-build-secrets.mjs && node scripts/verify-build-artifact.mjs",
+    "build:test": "CLOUDFLARE_ENV=test vite build && node scripts/finalize-pwa.mjs && node scripts/remove-public-sourcemaps.mjs && node scripts/scrub-build-secrets.mjs && node scripts/verify-build-artifact.mjs test",
+    "verify:build": "node scripts/verify-build-artifact.mjs",
+    "verify:build:test": "node scripts/verify-build-artifact.mjs test",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "test": "npm run test:unit && npm run test:integration && npm run test:release",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:integration": "vitest run --config vitest.worker.config.ts",
+    "test:e2e": "playwright test",
+    "test:release": "node --test tests/release/release-scripts.test.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply sailcheck --local",
+    "db:migrate:remote": "wrangler d1 migrations apply sailcheck --remote",
+    "db:migrate:test:remote": "wrangler d1 migrations apply sailcheck-test --remote --env test",
+    "cron:local": "curl 'http://localhost:5173/cdn-cgi/handler/scheduled?cron=*+*+*+*+*&format=json'",
+    "predeploy:check": "node scripts/validate-deploy.mjs",
+    "predeploy:test:check": "node scripts/validate-deploy.mjs test",
+    "predeploy:schema": "node scripts/verify-remote-schema.mjs",
+    "predeploy:test:schema": "node scripts/verify-remote-schema.mjs test",
+    "deploy": "npm run build && npm run predeploy:check && npm run predeploy:schema && wrangler deploy",
+    "deploy:test": "npm run build:test && npm run predeploy:test:check && npm run predeploy:test:schema && wrangler deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "^4.13.4",
+    "leaflet": "^1.9.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "web-push": "^3.6.7",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.10",
+    "@cloudflare/vite-plugin": "^1.53.1",
+    "@cloudflare/vitest-plugin": "^1.0.0",
+    "@cloudflare/workers-types": "^5.20260823.1",
+    "@playwright/test": "^1.62.1",
+    "@types/leaflet": "^1.9.22",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.125.0"
+  }
+}

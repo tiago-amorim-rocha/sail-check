@@ -1,0 +1,42 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sailcheck-integration-test",
+  "main": "../../src/worker/index.ts",
+  "compatibility_date": "2026-08-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sailcheck-integration-test",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "test",
+    "APP_ORIGIN": "https://sailcheck.test",
+    "APP_VERSION": "integration-test",
+    "OWNER_DISPLAY_NAME": "Tiago",
+    "HOME_PORT": "NJK Koivusaari, Helsinki",
+    "DEFAULT_ROUTE_NOTE": "Staying close to Helsinki shore",
+    "OWNER_BOOTSTRAP_SECRET": "test-bootstrap-secret-at-least-32-bytes-long",
+    "TOKEN_HASH_SECRET": "test-token-hash-secret-at-least-32-bytes",
+    "EMERGENCY_CONTACT_NAME": "Test Contact",
+    "EMERGENCY_CONTACT_CHANNELS": "sms",
+    "EMERGENCY_CONTACT_PHONE_E164": "+358401234567",
+    "OWNER_PHONE_E164": "+358409876543",
+    "MARITIME_RESCUE_PHONE": "+3582941000",
+    "GENERAL_EMERGENCY_PHONE": "112",
+    "TEST_SMS_ALLOWLIST": "+358401234567",
+    "SMS_PROVIDER": "console",
+    "ALERTS_LIVE": "false",
+    "PUSH_PROVIDER": "mock",
+    "CONTACT_PUSH_LIVE": "false",
+    "TEST_ONLY_ENVIRONMENT": "true",
+    "ALLOW_SCHEDULED_TIME_OVERRIDE": "true",
+    "CONTACT_PUSH_TEST_MAX_AGE_DAYS": "30",
+    "COMPLETED_LOCATION_RETENTION_DAYS": "30",
+    "ALERT_AUDIT_RETENTION_DAYS": "90",
+    "PUBLIC_LINK_RETENTION_HOURS": "24"
+  }
+}

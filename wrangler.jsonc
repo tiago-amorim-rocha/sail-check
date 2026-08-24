@@ -1,0 +1,85 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sailcheck",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-08-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s/*", "/healthz", "/readyz"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sailcheck",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["* * * * *", "15 2 * * *"]
+  },
+  "vars": {
+    "APP_ENV": "development",
+    "APP_ORIGIN": "http://localhost:5173",
+    "APP_VERSION": "0.1.0",
+    "OWNER_DISPLAY_NAME": "Tiago",
+    "HOME_PORT": "NJK Koivusaari, Helsinki",
+    "DEFAULT_ROUTE_NOTE": "Staying close to Helsinki shore",
+    "EMERGENCY_CONTACT_CHANNELS": "sms",
+    "MARITIME_RESCUE_PHONE": "+3582941000",
+    "GENERAL_EMERGENCY_PHONE": "112",
+    "ALERTS_LIVE": "false",
+    "TEST_ONLY_ENVIRONMENT": "false",
+    "ALLOW_SCHEDULED_TIME_OVERRIDE": "true",
+    "SMS_PROVIDER": "console",
+    "PUSH_PROVIDER": "mock",
+    "CONTACT_PUSH_LIVE": "false",
+    "CONTACT_PUSH_TEST_MAX_AGE_DAYS": "30",
+    "COMPLETED_LOCATION_RETENTION_DAYS": "30",
+    "ALERT_AUDIT_RETENTION_DAYS": "90",
+    "PUBLIC_LINK_RETENTION_HOURS": "24"
+  },
+  "env": {
+    "test": {
+      "workers_dev": true,
+      "preview_urls": true,
+      "routes": [],
+      "vars": {
+        "APP_ENV": "production",
+        "APP_ORIGIN": "https://replace-me.invalid",
+        "APP_VERSION": "0.1.0-test",
+        "OWNER_DISPLAY_NAME": "Tiago",
+        "HOME_PORT": "NJK Koivusaari, Helsinki",
+        "DEFAULT_ROUTE_NOTE": "Staying close to Helsinki shore",
+        "EMERGENCY_CONTACT_CHANNELS": "sms",
+        "MARITIME_RESCUE_PHONE": "+3582941000",
+        "GENERAL_EMERGENCY_PHONE": "112",
+        "ALERTS_LIVE": "false",
+        "TEST_ONLY_ENVIRONMENT": "true",
+        "ALLOW_SCHEDULED_TIME_OVERRIDE": "false",
+        "SMS_PROVIDER": "console",
+        "PUSH_PROVIDER": "mock",
+        "CONTACT_PUSH_LIVE": "false",
+        "CONTACT_PUSH_TEST_MAX_AGE_DAYS": "30",
+        "COMPLETED_LOCATION_RETENTION_DAYS": "30",
+        "ALERT_AUDIT_RETENTION_DAYS": "90",
+        "PUBLIC_LINK_RETENTION_HOURS": "24"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "sailcheck-test",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  },
+  "observability": {
+    "enabled": false
+  }
+}

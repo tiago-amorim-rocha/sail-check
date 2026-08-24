@@ -1,0 +1,33 @@
+# Copy to .dev.vars. Always replace the two authentication secrets below.
+# Provider placeholders are inert under the checked-in console/mock live-off defaults;
+# replace them only for the provider you deliberately configure.
+# These deliberately short placeholders fail the runtime security preflight if
+# the example is copied without replacing them.
+OWNER_BOOTSTRAP_SECRET="replace-me"
+TOKEN_HASH_SECRET="replace-me"
+EMERGENCY_CONTACT_NAME="Emergency contact"
+# Safe local default: console SMS only. Use push or sms,push only after pairing and testing.
+EMERGENCY_CONTACT_CHANNELS="sms"
+EMERGENCY_CONTACT_PHONE_E164="+358000000000"
+OWNER_PHONE_E164="+358000000000"
+TEST_SMS_ALLOWLIST="+358000000000"
+SMS_PROVIDER="console"
+ALERTS_LIVE="false"
+
+# Contact push is external and stays disabled until an explicitly approved device test.
+PUSH_PROVIDER="mock"
+CONTACT_PUSH_LIVE="false"
+CONTACT_PUSH_TEST_MAX_AGE_DAYS="30"
+
+# Twilio is optional when EMERGENCY_CONTACT_CHANNELS=push. It is unused unless
+# SMS is selected, SMS_PROVIDER=twilio, and ALERTS_LIVE=true.
+TWILIO_ACCOUNT_SID="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+TWILIO_AUTH_TOKEN="change-me"
+TWILIO_API_KEY_SID="SKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+TWILIO_API_KEY_SECRET="change-me-preferred-for-production"
+TWILIO_FROM_NUMBER="+15005550006"
+
+# Generate before enabling owner or emergency-contact Web Push. Private material remains server-side.
+VAPID_PUBLIC_KEY="change-me"
+VAPID_PRIVATE_KEY="change-me"
+VAPID_SUBJECT="mailto:owner@example.invalid"

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SailCheck sailboat">
+  <rect width="512" height="512" rx="104" fill="#052f3a"/>
+  <path d="M258 70v278H118c44-40 79-93 105-159 14-36 26-76 35-119Z" fill="#fff"/>
+  <path d="M278 126v222h122c-34-34-61-75-82-122-17-37-30-70-40-100Z" fill="#70d8c3"/>
+  <path d="M88 370h336c-17 46-70 76-168 76S105 416 88 370Z" fill="#ffcf4a"/>
+  <circle cx="384" cy="114" r="38" fill="#ffcf4a"/>
+</svg>

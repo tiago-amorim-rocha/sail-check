@@ -1,0 +1,47 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sailcheck-e2e-local",
+  "main": "../../src/worker/index.ts",
+  "compatibility_date": "2026-08-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s/*", "/healthz", "/readyz"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sailcheck-e2e-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "test",
+    "APP_ORIGIN": "http://localhost:4173",
+    "APP_VERSION": "0.1.0-e2e",
+    "OWNER_DISPLAY_NAME": "Tiago",
+    "HOME_PORT": "NJK Koivusaari, Helsinki",
+    "DEFAULT_ROUTE_NOTE": "Staying close to Helsinki shore",
+    "OWNER_BOOTSTRAP_SECRET": "local-only-bootstrap-code-6cf1744f3b42",
+    "TOKEN_HASH_SECRET": "local-only-hash-secret-808d5e9ee4754d29",
+    "EMERGENCY_CONTACT_NAME": "E2E test contact",
+    "EMERGENCY_CONTACT_CHANNELS": "sms",
+    "EMERGENCY_CONTACT_PHONE_E164": "+358000000000",
+    "OWNER_PHONE_E164": "+358000000000",
+    "MARITIME_RESCUE_PHONE": "+3582941000",
+    "GENERAL_EMERGENCY_PHONE": "112",
+    "TEST_SMS_ALLOWLIST": "+358000000000",
+    "SMS_PROVIDER": "console",
+    "ALERTS_LIVE": "false",
+    "PUSH_PROVIDER": "mock",
+    "CONTACT_PUSH_LIVE": "false",
+    "TEST_ONLY_ENVIRONMENT": "true",
+    "ALLOW_SCHEDULED_TIME_OVERRIDE": "true",
+    "CONTACT_PUSH_TEST_MAX_AGE_DAYS": "30",
+    "COMPLETED_LOCATION_RETENTION_DAYS": "30",
+    "ALERT_AUDIT_RETENTION_DAYS": "90",
+    "PUBLIC_LINK_RETENTION_HOURS": "24"
+  }
+}
