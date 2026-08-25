@@ -175,6 +175,16 @@ If the database predates schema 6 or its history is unclear, stop and rehearse t
 
 ### Dedicated deployed Test Mode environment
 
+Provisioned on 2026-08-25 for controlled mock-only testing:
+
+- Worker: `sailcheck-test`
+- Origin: `https://sailcheck-test.tiagoamorimrocha.workers.dev`
+- D1: separate EU `sailcheck-test` database, schema version 8
+- Providers: console SMS and mock push
+- Safety locks: `TEST_ONLY_ENVIRONMENT=true`, `ALERTS_LIVE=false`, and `CONTACT_PUSH_LIVE=false`
+
+The production target remains unconfigured. The instructions below remain the recovery/re-provisioning procedure; never reuse the test D1 binding for production.
+
 Do not rehearse against the future real-use database. The checked-in `env.test` configuration creates a distinct `sailcheck-test` Worker and requires its own D1 binding, origin, and secrets. Cloudflare `vars`, D1 bindings, and secrets are intentionally non-inheritable between environments.
 
 Create its EU database:
@@ -361,7 +371,7 @@ If the test policy contains SMS, also run the environment-scoped contact phone a
 
 Each command deploys a new version and is not protected by the project guard. After all secrets are present, run the guarded test deployment again and verify `/readyz`, authentication, and Diagnostics. Dashboard changes have the same external-state implications.
 
-Wrangler prints the workers.dev URL. No deployment has been performed as part of this implementation pass. Visit `/healthz`, then `/readyz` after at least one minute. Bootstrap a test device and inspect Diagnostics. The UI must say live alerts are disabled/mock.
+Wrangler prints the workers.dev URL. The isolated mock-only test deployment was completed on 2026-08-25; `/healthz` and `/readyz` both returned `200`, with D1 ready and a fresh scheduler heartbeat. Bootstrap a test device and inspect Diagnostics before running any accelerated session. The UI must say live alerts are disabled/mock.
 
 Only after the named test environment passes the production-readiness gates and the owner separately approves creating the real Worker, configure the top-level origin and distinct production D1 binding, apply its migrations, and create the first inaccessible mock-only Worker with:
 

@@ -50,7 +50,7 @@
       "routes": [],
       "vars": {
         "APP_ENV": "production",
-        "APP_ORIGIN": "https://replace-me.invalid",
+        "APP_ORIGIN": "https://sailcheck-test.tiagoamorimrocha.workers.dev",
         "APP_VERSION": "0.1.0-test",
         "OWNER_DISPLAY_NAME": "Tiago",
         "HOME_PORT": "NJK Koivusaari, Helsinki",
@@ -73,7 +73,7 @@
         {
           "binding": "DB",
           "database_name": "sailcheck-test",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "5c192fa7-e76b-4c9c-b0f9-af1a398cb97c",
           "migrations_dir": "migrations"
         }
       ]

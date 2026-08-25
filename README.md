@@ -2,7 +2,7 @@
 
 SailCheck is a server-backed check-in PWA for one person sailing alone near Helsinki. During an active session, the Cloudflare Worker and D1 database own the check-in deadline. The sailor presses **I'M OK**, the browser attempts a fresh position, and the deadline moves only after the server confirms the write. A scheduled Worker creates owner reminders and emergency-contact SMS, Web Push, or parallel SMS-and-push work according to server configuration.
 
-> **Readiness: local and controlled test-mode evaluation only.** This repository has not been deployed or exercised with a real Twilio message or a real iPhone push. A standards-based VAPID Web Push sender using `aes128gcm` is implemented, but live Cloudflare/WebKit delivery remains unverified. Do not use SailCheck as a real safety system yet.
+> **Readiness: controlled mock-only Test Mode deployment.** The isolated test Worker is deployed at <https://sailcheck-test.tiagoamorimrocha.workers.dev> with console SMS, mock push, `ALERTS_LIVE=false`, `CONTACT_PUSH_LIVE=false`, and a server-enforced Test Mode lock. No real Twilio message or iPhone push has been sent. Do not use SailCheck as a real safety system yet.
 
 SailCheck is supplemental. It does not replace a lifejacket, float plan, VHF, PLB, suitable weather judgement, or proper seamanship. It does not guarantee rescue and never automatically contacts emergency services. Any displayed position is the last successfully transmitted position, not necessarily the sailor's current position. An iPhone PWA cannot promise continuous background location.
 
@@ -32,6 +32,18 @@ Current limitations are material:
 - Browser automation cannot establish iPhone Home Screen Web Push or background behavior; the wife's installed-PWA pairing, notification display/open, explicit test confirmation, and resolution path require real-device testing.
 
 See [Architecture](docs/architecture.md), [Threat model](docs/threat-model.md), [Deployment](docs/deployment.md), [Operating runbook](docs/operating-runbook.md), [alert testing](docs/testing-real-alerts.md), and [future native client](docs/future-native-client.md).
+
+## Current controlled test deployment
+
+- Worker: `sailcheck-test`
+- URL: <https://sailcheck-test.tiagoamorimrocha.workers.dev>
+- D1: separate EU `sailcheck-test` database at schema version 8
+- Scheduler: minute deadline sweep plus daily retention cleanup
+- Messaging: console SMS and mock push only
+- Live switches: both disabled
+- Real sessions: rejected server-side; accelerated Test Mode only
+
+The top-level production Worker and production D1 binding remain intentionally unconfigured. Deployment credentials and authentication secrets exist only in Cloudflare or the local secure setup flow; they are not in Git.
 
 ## Local quick start
 
@@ -98,7 +110,7 @@ SAILCHECK_DEPLOY_APPROVED=yes npm run deploy
 SAILCHECK_DEPLOY_APPROVED=yes npm run deploy:test
 ```
 
-Deploy commands, remote migrations, secret changes, custom-domain changes, and any real Twilio/push call alter external systems. They are documented but have not been run. Each deploy script refuses to continue unless its selected environment has an exact non-placeholder HTTPS origin, a non-placeholder D1 binding, production cookie mode, valid emergency call-number formats, a valid contact-channel policy, coherent live-provider switches, and `SAILCHECK_DEPLOY_APPROVED=yes` for that invocation. After those local checks, it performs one read-only query through the selected `DB` binding and requires remote schema version `8` before Wrangler may deploy. The guard cannot inspect Worker-secret values, confirm an iPhone notification, or prevent direct Wrangler/Dashboard changes. Follow the staged gates in [docs/deployment.md](docs/deployment.md) and [docs/testing-real-alerts.md](docs/testing-real-alerts.md); do not enable live alerts merely to see whether they work.
+Deploy commands, remote migrations, secret changes, custom-domain changes, and any real Twilio/push call alter external systems. The guarded `deploy:test` path has been run for the isolated mock-only environment; the production deploy, custom-domain flow, Twilio path, and real Web Push path have not been run. Each deploy script refuses to continue unless its selected environment has an exact non-placeholder HTTPS origin, a non-placeholder D1 binding, production cookie mode, valid emergency call-number formats, a valid contact-channel policy, coherent live-provider switches, and `SAILCHECK_DEPLOY_APPROVED=yes` for that invocation. After those local checks, it performs one read-only query through the selected `DB` binding and requires remote schema version `8` before Wrangler may deploy. The guard cannot inspect Worker-secret values, confirm an iPhone notification, or prevent direct Wrangler/Dashboard changes. Follow the staged gates in [docs/deployment.md](docs/deployment.md) and [docs/testing-real-alerts.md](docs/testing-real-alerts.md); do not enable live alerts merely to see whether they work.
 
 This revision requires D1 schema version 8. A first install applies all migrations to an empty database. An existing SailCheck database needs the separate guarded upgrade procedure: migrations 7 and 8 refuse to invent SMS or contact-push recipient snapshots while legacy sessions or deliveries remain active/unsettled, or while a provider-accepted incident still lacks an accepted resolution. Do not run the normal remote-migration command against an existing database until the zero-count audit and recovery bookmark steps in [Create or upgrade the remote D1 database](docs/deployment.md#6-create-or-upgrade-the-remote-d1-database) are complete.
 
